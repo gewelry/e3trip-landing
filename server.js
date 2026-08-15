@@ -182,8 +182,9 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, () => {
-  console.log(`e3trip landing server running at http://localhost:${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`e3trip landing server listening on 0.0.0.0:${PORT}`);
+  console.log(`(Render health check on "/"`);
   console.log(`Feishu lead alerts: ${FEISHU_WEBHOOK ? 'ENABLED' : 'disabled (set FEISHU_WEBHOOK to enable)'}`);
   console.log(`Submissions stored at: ${SUB_FILE}`);
 });
