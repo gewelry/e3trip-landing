@@ -126,22 +126,21 @@ landing_page/
 
 ## 九、本地 → GitHub → Render 推送（复制粘贴）
 
-仓库已 `git init` 并提交（`.env` / `submissions/` / `server.log` 已被 `.gitignore` 挡住，绝不进仓库）。你只需连上自己的 GitHub 并 push：
+仓库在本工作区已就绪：
+- `git init` + 2 次提交（`.env` / `submissions/` / `server.log` 已被 `.gitignore` 挡住，绝不进仓库）
+- 分支已改名 `main`（对齐 render.yaml 的 `branch: main`）
+- 远程 `origin` 已设：`https://github.com/gewelry/e3trip-landing.git`
 
-```bash
-cd landing_page
+### 你这边只需 2 步
+1. 在 github.com 新建仓库 **`e3trip-landing`**（归属 `gewelry`，公开/私有均可；**不要**勾 "Initialize with README"，保持空仓库）
+   > 想换仓库名？告诉我，我把 `origin` 地址改掉即可。
+2. 在**有你 GitHub 登录态的本机终端**进入 `landing_page/` 跑：
+   ```bash
+   git push -u origin main
+   ```
+   > 当前这个无交互环境推不上去（无 `gh`、无 Git 凭证、且出站被沙箱挡）。用你本机的 Git（Git Credential Manager / GitHub Desktop 已登录）即可正常推。
 
-# 1. 关联你的 GitHub 仓库（把 URL 换成你新建的仓库地址）
-git remote add origin https://github.com/<你的用户名>/e3trip-landing.git
-
-# 2. 分支改名成 main（render.yaml 里 branch: main，必须一致，否则 Render 找不到）
-git branch -M main
-
-# 3. 推送
-git push -u origin main
-```
-
-推送后在 Render 控制台：
+### 推送后在 Render 控制台
 
 1. **New → Web Service** → 连这个 GitHub 仓库（自动识别 `render.yaml`）
 2. **Environment** 里加 `FEISHU_WEBHOOK`，值复制 `.env` 里的那串
