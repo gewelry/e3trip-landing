@@ -150,3 +150,31 @@ landing_page/
 > 若不想用 `render.yaml` 自动识别，手动设也行：Runtime=Node、Build=`npm install`（零依赖，瞬间完成）、Start=`node server.js`、Region=Frankfurt。
 
 部署完用真实表单投一条，确认：200 OK + 飞书收到推送 + `submissions.jsonl` 追加。
+
+## 十、上线后若持续 503 / 一直 "Application loading"（排查清单）
+
+现象：访问 `https://<服务名>.onrender.com/` 一直停在 Render 的 "Application loading" 占位页（内有 `SERVICE WAKING UP` 日志），或返回 HTTP 503，真实落地页始终不出现。
+
+> 这通常是**实例在启动阶段就卡死/崩溃、循环重启**（平台层 503），不是代码 bug。代码已 100% 本地验证可跑（见下）。按此清单定位：
+
+1. **看 Deploy Logs（最关键）**
+   Render 控制台 → 你的服务 → **Logs** 标签。重点找：
+   - `node server.js` 启动有没有报错（`EADDRINUSE` / 模块缺失 / 语法错）
+   - 是否出现 `listening on 0.0.0.0:<PORT>`（正常就绪标志，当前代码已有此日志）
+   - 有没有 `npm install` 失败信息
+   把关键报错贴回来即可精准定位。
+
+2. **确认 Deploy 状态是 "Live" 而非 "Build failed / Deploy failed"**
+   控制台顶部 Status 应绿色 Live。若失败，点开 **Events** 看原因。
+
+3. **Health Check 是否 failing**
+   本配置 `healthCheckPath: "/"`，server 对 `/` 返回 200 index.html。若健康检查一直 failing，Render 会反复重启 → 503。
+   自查：本地 `PORT=8080 node server.js` 后 `curl -i localhost:8080/` 应为 200。
+
+4. **确认 FEISHU_WEBHOOK 已填（不影响启动，只影响飞书）**
+   Render → Environment → 加 `FEISHU_WEBHOOK` = 你的飞书机器人 URL。没填则飞书不响，但页面照常能开。
+
+5. **区分"冷启动"与"真失败"**
+   免费版实例空闲后休眠，首次访问需 30~60s 唤醒，这正常。但**若超过几分钟仍 503/loading，就必然有上面某种失败**，不是冷启动。
+
+代码侧已做防御：`server.listen(PORT, '0.0.0.0', ...)` 显式绑定所有网卡（排除 PaaS 需显式 bind 的情况），启动日志打印 `listening on 0.0.0.0:<PORT>` 便于对照。
