@@ -123,3 +123,31 @@ landing_page/
 │   └── submissions.jsonl
 └── _preview/               # 预览截图（桌面 + 移动 + 关键区块）
 ```
+
+## 九、本地 → GitHub → Render 推送（复制粘贴）
+
+仓库已 `git init` 并提交（`.env` / `submissions/` / `server.log` 已被 `.gitignore` 挡住，绝不进仓库）。你只需连上自己的 GitHub 并 push：
+
+```bash
+cd landing_page
+
+# 1. 关联你的 GitHub 仓库（把 URL 换成你新建的仓库地址）
+git remote add origin https://github.com/<你的用户名>/e3trip-landing.git
+
+# 2. 分支改名成 main（render.yaml 里 branch: main，必须一致，否则 Render 找不到）
+git branch -M main
+
+# 3. 推送
+git push -u origin main
+```
+
+推送后在 Render 控制台：
+
+1. **New → Web Service** → 连这个 GitHub 仓库（自动识别 `render.yaml`）
+2. **Environment** 里加 `FEISHU_WEBHOOK`，值复制 `.env` 里的那串
+   `https://open.feishu.cn/open-apis/bot/v2/hook/2cb4f91b-45ef-484c-a357-456e6394363c`
+3. **Deploy** —— Frankfurt 节点 + 自动 HTTPS，德国用户直接能填表
+
+> 若不想用 `render.yaml` 自动识别，手动设也行：Runtime=Node、Build=`npm install`（零依赖，瞬间完成）、Start=`node server.js`、Region=Frankfurt。
+
+部署完用真实表单投一条，确认：200 OK + 飞书收到推送 + `submissions.jsonl` 追加。
