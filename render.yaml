@@ -1,0 +1,24 @@
+# Render.com deployment config for e3trip hook landing page.
+# Zero-dependency Node app -> no build step needed.
+#
+# First deploy:
+#   1. Push this `landing_page/` folder to a GitHub repo.
+#   2. Render dashboard -> New -> Web Service -> connect the repo.
+#   3. Render auto-detects this file; or set manually:
+#        Runtime: Node / Build: npm install / Start: node server.js
+#   4. In Render -> Environment, add FEISHU_WEBHOOK (paste your bot URL).
+#      It is NOT committed here on purpose (sync: false).
+#   5. Deploy. EU region (Frankfurt) keeps German lead data in-region (GDPR).
+services:
+  - type: web
+    name: e3trip-landing
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: "npm install"
+    startCommand: "node server.js"
+    healthCheckPath: "/"
+    envVars:
+      - key: FEISHU_WEBHOOK
+        sync: false   # set this manually in the Render dashboard

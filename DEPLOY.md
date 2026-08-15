@@ -1,0 +1,125 @@
+# e3trip 钩子单页 — 投放部署指南
+
+## 一、本地运行（开发/自测）
+
+```bash
+cd landing_page
+node server.js                 # 默认 http://localhost:3000
+# 或指定端口：
+PORT=8080 node server.js
+```
+
+打开 http://localhost:3000 即可看到完整钩子单页，填表提交后会在 `submissions/submissions.jsonl` 追加一条线索，命令行同时打印 `[apply] saved lead: <email>`。
+
+> 端到端测试：`node verify.cjs`（会启 Playwright 跑成功提交 + 离线兜底两类用例）。
+
+## 二、部署到公网（让德国用户能访问）
+
+已为你生成 `render.yaml`（Frankfurt 区域、FEISHU_WEBHOOK 设为控制台手动填），推到 GitHub 后 Render 连仓库即可一键部署。其余平台任选：
+
+钩子单页是**自包含 HTML + 零依赖 Node**——不挑平台。任选其一：
+
+| 平台 | 一键部署 | 备注 |
+|---|---|---|
+| **Render** | 把 `landing_page/` 推到 GitHub → Render New Web Service → Build=`npm install`（无需，零依赖）Start=`node server.js` | 最快，自动 HTTPS |
+| **Railway** | 同上，导入 GitHub 仓库 → 自动识别 Node | 免费额度够早期 |
+| **Fly.io** | `fly launch` + `fly deploy` | 全球边缘节点，从欧洲访问快 |
+| **VPS（任意）** | `node server.js` 配 nginx + Let's Encrypt | 完全可控；建议加 systemd 守护 |
+| **Cloudflare Workers** | 不直接支持 Node http（需改成 Worker fetch handler），长期全站化时再迁 | — |
+
+部署后**必须**做的事：
+- [ ] 配 HTTPS（Let's Encrypt / 平台默认）
+- [ ] 设一个真实域名（建议 `e3trip.de` 或 `e3trip.com/de/`，德国感更强）
+- [ ] 把 `index.html` 里 `const API_ENDPOINT = '/api/apply'` 改为 `/api/apply` 即可（同源，保持相对路径），或指向独立 API 域名
+- [ ] 在德国/欧洲节点测一次首屏与表单（用 `curl -I` + Playwright 远程测试）
+
+## 三、飞书实时通知（可选，强烈建议开）
+
+把线索实时推到飞书群，第一时间看到申请。
+
+本地开发时，把 webhook 放进 `landing_page/.env`（已 gitignore，绝不进仓库）：
+
+```
+FEISHU_WEBHOOK=https://open.feishu.cn/open-apis/bot/v2/hook/<token>
+```
+
+`server.js` 会自动读取 `.env`（不覆盖系统环境变量）。启动后日志会显示 `Feishu lead alerts: ENABLED`。
+
+1. 在飞书群里添加"自定义机器人" → 复制 webhook URL
+2. 部署时设置环境变量：
+   ```bash
+   FEISHU_WEBHOOK=https://open.feishu.cn/open-apis/bot/v2/hook/<token> \
+   PORT=3000 node server.js
+   ```
+3. 每条线索会以"卡片式文本"推送到群里：姓名/邮箱/大学/专业/项目/语言/留言/时间。
+
+不开也能用，线索会一直落到 `submissions.jsonl`。
+
+## 四、数据导出
+
+`submissions/submissions.jsonl` 是 JSON Lines 格式（一行一条 JSON），可直接：
+
+```bash
+# 数总数
+wc -l submissions/submissions.jsonl
+
+# 导出 CSV
+python -c "
+import json, csv
+with open('submissions.jsonl') as f, open('leads.csv','w',newline='') as g:
+    w = csv.writer(g)
+    w.writerow(['ts','lang','name','email','uni','major','program','msg'])
+    for line in f:
+        if line.strip(): 
+            r = json.loads(line); w.writerow([r['ts'],r.get('lang',''),r['name'],r['email'],r.get('uni',''),r.get('major',''),r['program'],r.get('msg','')])
+"
+
+# 转发到邮件/CRM
+# ... 任意能读 JSONL 的工具都行
+```
+
+## 五、GDPR 合规清单（德国上线必查）
+
+钩子单页已落地的事项（部署时不要丢）：
+- [x] **Cookie banner**：首次访问弹出"必要/分析/营销"三档 + 本地记忆（`localStorage`）
+- [x] **DSGVO 同意条**：表单提交前必须勾选（前端 + 后端双校验，缺一拒绝）
+- [x] **数据用途明示**：隐私区块写明仅用于答复申请、不卖第三方、有 Art. 15–17 查询权
+- [x] **存储位置**：默认本地（建议部署到 EU 节点——Fly.io FRA / Hetzner FSN1 / Render Frankfurt region）
+- [ ] **Impressum（法务页）**：必须含负责人姓名/地址/联系方式/邮箱——单独一页，footer 链接到
+- [ ] **完整 Datenschutzerklärung**：建议用德国律师模板（e-recht24 等）扩展当前隐私区块
+- [ ] **数据保留策略**：定期归档/删除（建议 12 个月后自动清理）
+
+## 六、投放前 checklist
+
+```
+[ ] 1. 域名 + HTTPS 就绪
+[ ] 2. 飞书 webhook 配好（FEISHU_WEBHOOK 环境变量）
+[ ] 3. 后端跑在 EU 节点（数据不出境）
+[ ] 4. 填一次真表单确认：200 OK + 飞书收到 + jsonl 追加
+[ ] 5. 故意拔网填一次确认：页面降级 mailto，线索不丢
+[ ] 6. Impressum / 完整 Datenschutz 上线
+[ ] 7. 一次德国 IP 实测（用德国 VPN 或请德国朋友开）首屏 ≤2s
+[ ] 8. 把钩子链接投到目标渠道（德国高校国际处、Studentenwerk、社团 FB/IG、Reddit r/germany）
+```
+
+## 七、不在本钩子单页里的延展
+
+下一阶段扩展（待你定优先级）：
+1. **多页路由化**：把锚点变真路由（Astro/Next，i18n 分德/英）
+2. **图集 CMS**：往届学生照片视频上传后台
+3. **支付/定金**：团组确认后收定金（Stripe 德国账户）
+4. **签证自助文档**：PDF 下载+申请表生成
+
+## 八、文件结构
+
+```
+landing_page/
+├── index.html              # 钩子单页（自包含，inline CSS/JS/i18n）
+├── server.js               # 零依赖 Node 后端（静态托管 + /api/apply）
+├── verify.cjs              # 端到端测试（成功落盘 + 离线兜底）
+├── DEPLOY.md               # 本文件
+├── assets/img/             # 16 张真实图（继承自第一稿）
+├── submissions/            # 线索落盘（jsonl），git 应忽略
+│   └── submissions.jsonl
+└── _preview/               # 预览截图（桌面 + 移动 + 关键区块）
+```

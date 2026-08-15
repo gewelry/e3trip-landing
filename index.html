@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">Sommercamp China für Studierende aus Deutschland | e3trip</title>
+<meta name="description" data-i18n-attr="content:meta.desc" content="Kurzzeitprogramm für deutsche Studierende in China: Universitätbesuch, Kulturtraining, Sprachkurse und volle Visumssunterstützung – DSGVO-konform.">
+<style>
+:root{
+  --red:#C8102E; --red-dark:#9e0c24; --ink:#14213D; --ink-soft:#3a4a6b;
+  --gold:#C99A2E; --bg:#F5F6F8; --white:#fff; --line:#e6e8ee; --muted:#6b7280;
+  --radius:14px; --shadow:0 6px 22px rgba(20,33,61,.08); --maxw:1180px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.section{padding:78px 0}
+.section.alt{background:var(--bg)}
+.eyebrow{color:var(--red);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:10px;display:block}
+h2.title{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin-bottom:12px;font-weight:800}
+.lead{color:var(--ink-soft);font-size:17px;max-width:720px;margin-bottom:40px}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:13px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:2px solid var(--red);cursor:pointer}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:#fff}
+.center{text-align:center}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink)}
+.brand .dot{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--red),var(--gold));display:grid;place-items:center;color:#fff;font-size:15px}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.navlinks{display:flex;gap:22px;align-items:center}
+.navlinks a{font-size:14.5px;font-weight:600;color:var(--ink-soft);transition:.15s}
+.navlinks a:hover{color:var(--red)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:13px;font-weight:700}
+.lang button{background:#fff;border:0;padding:6px 12px;cursor:pointer;color:var(--muted)}
+.lang button.active{background:var(--ink);color:#fff}
+.menu-btn{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
+
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url('assets/img/hero.png') center/cover no-repeat;z-index:0}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(20,33,61,.92),rgba(20,33,61,.55) 60%,rgba(200,16,46,.35))}
+.hero .wrap{position:relative;z-index:1;padding:104px 20px 96px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:20px;backdrop-filter:blur(4px)}
+.hero h1{font-size:clamp(30px,5vw,56px);line-height:1.12;font-weight:900;max-width:880px;margin-bottom:20px}
+.hero p{font-size:clamp(16px,2vw,20px);max-width:640px;color:rgba(255,255,255,.9);margin-bottom:30px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .stats{display:flex;gap:36px;margin-top:46px;flex-wrap:wrap}
+.hero .stats div{font-size:14px;color:rgba(255,255,255,.82)}
+.hero .stats b{display:block;font-size:30px;font-weight:900;color:#fff}
+
+/* Generic grids */
+.grid{display:grid;gap:22px}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(20,33,61,.12)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:rgba(200,16,46,.08);color:var(--red);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--ink-soft);font-size:14.5px}
+.tag{display:inline-block;background:rgba(201,154,46,.14);color:#8a6d18;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+
+/* City cards */
+.city{position:relative;border-radius:var(--radius);overflow:hidden;min-height:240px;display:flex;align-items:flex-end;color:#fff;box-shadow:var(--shadow)}
+.city img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:.4s}
+.city::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,33,61,.9),rgba(20,33,61,.1));z-index:1}
+.city .body{position:relative;z-index:2;padding:20px}
+.city h3{font-size:21px;margin-bottom:4px}
+.city .en{font-size:13px;opacity:.8;font-weight:600}
+.city p{font-size:13.5px;opacity:.92;margin-top:6px}
+.city:hover img{transform:scale(1.06)}
+
+/* Culture */
+.culture .card{text-align:center;padding:0;overflow:hidden}
+.culture .card img{width:100%;height:170px;object-fit:cover}
+.culture .card .body{padding:18px}
+.culture .card h3{font-size:17px;margin-bottom:6px}
+.culture .card p{font-size:13.5px}
+
+/* Visa */
+.visa-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;box-shadow:var(--shadow)}
+.step .num{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.step h3{font-size:16px;margin-bottom:6px}
+.step p{font-size:13.5px;color:var(--ink-soft)}
+
+/* Pricing */
+.price{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.price.feature{border:2px solid var(--red);transform:scale(1.03)}
+.price .tier{font-weight:800;font-size:18px}
+.price .dur{color:var(--muted);font-size:13px;margin-bottom:10px}
+.price .amt{font-size:34px;font-weight:900;color:var(--red);margin-bottom:16px}
+.price ul{list-style:none;flex:1}
+.price li{padding:7px 0 7px 26px;position:relative;font-size:14px;border-top:1px solid var(--line)}
+.price li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.price .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery-grid img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+.testi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:26px;box-shadow:var(--shadow);border-left:4px solid var(--gold)}
+
+/* Form */
+.form-card{max-width:620px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--red);border-color:var(--red)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-soft);margin:6px 0 18px}
+.consent input{margin-top:3px}
+.form-ok{display:none;background:rgba(34,160,90,.1);border:1px solid rgba(34,160,90,.4);color:#1d7a45;padding:14px;border-radius:10px;margin-top:14px;font-weight:600}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:#fff}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:18px 22px;font-size:16px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit;color:var(--ink)}
+.faq-q .plus{font-size:22px;color:var(--red);transition:.2s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:.3s;padding:0 22px;color:var(--ink-soft);font-size:14.5px}
+.faq-item.open .faq-a{max-height:240px;padding:0 22px 18px}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.contact-info .row{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.contact-info .row .ic{width:42px;height:42px;border-radius:10px;background:rgba(200,16,46,.08);color:var(--red);display:grid;place-items:center;font-size:20px}
+.contact-info .row b{display:block;font-size:15px}
+.contact-info .row span{font-size:13.5px;color:var(--muted)}
+
+/* Footer */
+footer{background:var(--ink);color:#cdd3e0;padding:46px 0 28px;font-size:14px}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:26px}
+.footer-top .col h4{color:#fff;font-size:15px;margin-bottom:12px}
+.footer-top .col a{display:block;color:#aeb6c8;padding:4px 0;font-size:13.5px}
+.footer-top .col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#8b93a7;font-size:12.5px}
+#privacy{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;margin-top:30px}
+#privacy h3{margin-bottom:12px}
+#privacy p{font-size:14px;color:var(--ink-soft);margin-bottom:10px}
+
+/* Cookie banner */
+.cookie{position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;border-top:3px solid var(--red);box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:18px 20px;display:none}
+.cookie.show{display:block}
+.cookie .inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cookie p{font-size:13.5px;color:var(--ink-soft);flex:1;min-width:260px}
+.cookie .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+@media(max-width:920px){
+  .cols-3,.cols-4,.visa-steps,.gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .cols-2,.contact-grid{grid-template-columns:1fr}
+  .navlinks{position:fixed;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:10px 20px;display:none;box-shadow:var(--shadow)}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:12px 0;width:100%;border-bottom:1px solid var(--line)}
+  .menu-btn{display:block}
+  .price.feature{transform:none}
+}
+@media(max-width:560px){
+  .cols-3,.cols-4,.visa-steps,.gallery-grid{grid-template-columns:1fr}
+  .section{padding:54px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- COOKIE BANNER -->
+<div class="cookie" id="cookie">
+  <div class="inner">
+    <p data-i18n="cookie.text">Wir verwenden Cookies, um Ihnen das beste Erlebnis zu bieten. Details in unserer Datenschutzerklärung.</p>
+    <div class="acts">
+      <button class="btn" onclick="cookieChoice('accept')" data-i18n="cookie.accept">Akzeptieren</button>
+      <button class="btn ghost" onclick="cookieChoice('reject')" data-i18n="cookie.reject">Ablehnen</button>
+      <button class="btn ghost" onclick="scrollToId('privacy')" data-i18n="cookie.settings">Einstellungen</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="dot">e3</span><span>e3trip<small data-i18n="brand.tag">Sommercamp China</small></span></a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#programm" data-i18n="nav.programm">Programm</a>
+      <a href="#kurse" data-i18n="nav.kurse">Kurse</a>
+      <a href="#staedte" data-i18n="nav.staedte">Städte</a>
+      <a href="#kultur" data-i18n="nav.kultur">Kultur</a>
+      <a href="#visum" data-i18n="nav.visum">Visum & Reise</a>
+      <a href="#kosten" data-i18n="nav.kosten">Kosten</a>
+      <a href="#galerie" data-i18n="nav.galerie">Galerie</a>
+      <a href="#bewerbung" data-i18n="nav.bewerbung">Bewerbung</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#kontakt" data-i18n="nav.kontakt">Kontakt</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="lang">
+        <button id="de" class="active" onclick="setLang('de')">DE</button>
+        <button id="en" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="menu-btn" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="bg"></div>
+  <div class="wrap">
+    <span class="badge" data-i18n="hero.badge">Sommercamp China 2026</span>
+    <h1 data-i18n="hero.title">Sommercamp China für Studierende aus Deutschland</h1>
+    <p data-i18n="hero.subtitle">Erlebe Sprache, Kultur und Wirtschaft hautnah: Universitätbesuch, Kulturtraining und volle Visumssunterstützung – in einem unvergesslichen Kurzzeitprogramm.</p>
+    <div class="cta">
+      <a href="#bewerbung" class="btn" data-i18n="hero.cta1">Platz reservieren</a>
+      <a href="#programm" class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.6)" data-i18n="hero.cta2">Programm ansehen</a>
+    </div>
+    <div class="stats">
+      <div><b>6</b><span data-i18n="hero.s1">Reiseziele in China</span></div>
+      <div><b>4</b><span data-i18n="hero.s2">Programmvarianten</span></div>
+      <div><b>100%</b><span data-i18n="hero.s3">Visumssupport inkl.</span></div>
+      <div><b>DSGVO</b><span data-i18n="hero.s4">konform für EU</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="why.eyebrow">Warum e3trip</span>
+    <h2 class="title" data-i18n="why.title">Ein Programm, das über Tourismus hinausgeht</h2>
+    <p class="lead" data-i18n="why.lead">Wir verbinden akademische Tiefe, echtes Kulturerlebnis und deutsche Sorgfalt – damit Ihr Aufenthalt in China sicher, transparent und wirklich bereichernd ist.</p>
+    <div class="grid cols-4" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- PROGRAMM -->
+<section class="section alt" id="programm">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="prog.eyebrow">Programmvarianten</span>
+    <h2 class="title" data-i18n="prog.title">Wähle die passende Erfahrung</h2>
+    <p class="lead" data-i18n="prog.lead">Von 10 Tagen bis 8 Wochen – jedes Programm kombiniert Sprache, Kultur und akademische Kontakte.</p>
+    <div class="grid cols-2" id="progGrid"></div>
+  </div>
+</section>
+
+<!-- KURSE -->
+<section class="section" id="kurse">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="kur.eyebrow">Kurssystem</span>
+    <h2 class="title" data-i18n="kur.title">Sechs Modularten – flexibel kombinierbar</h2>
+    <p class="lead" data-i18n="kur.lead">Alle Kurse sind für Studierende konzipiert und lassen sich zu einem individuellen Stundenplan zusammenstellen.</p>
+    <div class="grid cols-3" id="kurGrid"></div>
+  </div>
+</section>
+
+<!-- STÄDTE -->
+<section class="section alt" id="staedte">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="cit.eyebrow">Reiseziele</span>
+    <h2 class="title" data-i18n="cit.title">Sechs Städte, sechs Facetten Chinas</h2>
+    <p class="lead" data-i18n="cit.lead">Von der tausendjährigen Hauptstadt bis zum Innovationshub – erlebe das echte China.</p>
+    <div class="grid cols-3" id="citGrid"></div>
+  </div>
+</section>
+
+<!-- KULTUR -->
+<section class="section culture" id="kultur">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="cul.eyebrow">Kulturerbe</span>
+    <h2 class="title" data-i18n="cul.title">Traditionelle chinesische Kultur erleben</h2>
+    <p class="lead" data-i18n="cul.lead">Ausgewählte Highlights, die wir in unsere Programme integrieren – hautnah und unter Anleitung.</p>
+    <div class="grid cols-4" id="culGrid"></div>
+  </div>
+</section>
+
+<!-- VISUM -->
+<section class="section alt" id="visum">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="vis.eyebrow">Kernthema für deutsche Studierende</span>
+    <h2 class="title" data-i18n="vis.title">Visum & Reise – wir kümmern uns</h2>
+    <p class="lead" data-i18n="vis.lead">Das Wichtigste zuerst: Wir begleiten Sie beim X2-Studienvisum Schritt für Schritt, in Deutsch und Englisch.</p>
+    <div class="visa-steps" id="visGrid"></div>
+    <p class="testi" data-i18n="vis.note">Unser Team unterstützt Sie in Deutsch und Englisch während des gesamten Prozesses – von der Anmeldung bis zur Ankunft in China.</p>
+  </div>
+</section>
+
+<!-- KOSTEN -->
+<section class="section" id="kosten">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="kos.eyebrow">Transparente Preise</span>
+    <h2 class="title" data-i18n="kos.title">Kosten & Leistungen</h2>
+    <p class="lead" data-i18n="kos.lead">Klare Pauschalen – angepasst an die Programmdauer. Keine versteckten Gebühren.</p>
+    <div class="grid cols-3" id="kosGrid"></div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="section alt" id="galerie">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="gal.eyebrow">Eindrücke</span>
+    <h2 class="title" data-i18n="gal.title">Galerie & Stimmen</h2>
+    <p class="lead" data-i18n="gal.lead">Impressionen vergangener Gruppen. Neue Fotos & Videos folgen im September – gesammelt nach Semesterbeginn.</p>
+    <div class="gallery-grid" id="galGrid"></div>
+    <div class="testi" data-i18n="gal.testi">Echte Stimmen ehemaliger Teilnehmender folgen – wir sammeln aktuell Bilder und Berichte der letzten Gruppen.</div>
+  </div>
+</section>
+
+<!-- BEWERBUNG -->
+<section class="section" id="bewerbung">
+  <div class="wrap center">
+    <span class="eyebrow" data-i18n="bew.eyebrow">Nächster Schritt</span>
+    <h2 class="title" data-i18n="bew.title">Jetzt informieren</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto" data-i18n="bew.lead">Hinterlassen Sie Ihre Daten – wir melden uns mit einem individuellen Programmvorschlag. Die Anfrage ist unverbindlich und kostenlos.</p>
+    <form class="form-card" id="applyForm" onsubmit="return submitForm(event)">
+      <div class="field"><label data-i18n="bew.f.name">Name</label><input required name="name" type="text" placeholder="Max Mustermann"></div>
+      <div class="field"><label data-i18n="bew.f.email">E-Mail</label><input required name="email" type="email" placeholder="max@uni.de"></div>
+      <div class="grid cols-2">
+        <div class="field"><label data-i18n="bew.f.uni">Universität</label><input name="uni" type="text" placeholder="TU München"></div>
+        <div class="field"><label data-i18n="bew.f.major">Fachrichtung</label><input name="major" type="text" placeholder="BWL / Jura / Ingenieurwesen"></div>
+      </div>
+      <div class="field"><label data-i18n="bew.f.program">Wunschprogramm</label>
+        <select name="program">
+          <option value="university" data-i18n="opt.university">Universitätsprogramm (2–4 Wo.)</option>
+          <option value="silkroad" data-i18n="opt.silkroad">Seidenstraßen-Expedition (10 Tage)</option>
+          <option value="internship" data-i18n="opt.internship">Unternehmenspraktikum (4–8 Wo.)</option>
+          <option value="summer" data-i18n="opt.summer">Sommercamp Orient (4 Wo.)</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="bew.f.msg">Nachricht (optional)</label><textarea name="msg" rows="3" placeholder="..."></textarea></div>
+      <div class="consent">
+        <input required type="checkbox" id="dsgvo">
+        <label for="dsgvo" data-i18n="bew.f.consent">Ich willige ein, dass meine Daten zur Bearbeitung meiner Anfrage gespeichert werden (DSGVO).</label>
+      </div>
+      <button class="btn" type="submit" style="width:100%" data-i18n="bew.f.submit">Anfrage senden</button>
+    </form>
+    <div class="form-ok" id="formOk" data-i18n="bew.ok">Vielen Dank! Wir melden uns in Kürze bei Ihnen.</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section alt" id="faq">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="faq.eyebrow">Hilfe</span>
+    <h2 class="title" data-i18n="faq.title">Häufige Fragen</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="section" id="kontakt">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="kon.eyebrow">Kontakt & Kooperation</span>
+    <h2 class="title" data-i18n="kon.title">Sprechen wir über Ihre Gruppe</h2>
+    <p class="lead" data-i18n="kon.lead">Für Studierende, International Offices, Hochschulgruppen und Reiseveranstalter – wir freuen uns auf Ihre Nachricht.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="row"><span class="ic">✉</span><div><b>info@e3trip.com</b><span data-i18n="kon.email">Allgemeine Anfragen & Bewerbung</span></div></div>
+        <div class="row"><span class="ic">💬</span><div><b>e3trip-china</b><span data-i18n="kon.wechat">WeChat (schnelle Rückmeldung)</span></div></div>
+        <div class="row"><span class="ic">🏛</span><div><b data-i18n="kon.addr.b">Shanghai, China</b><span data-i18n="kon.addr.s">Büro für internationale Programme</span></div></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="kon.partner.title">Partner werden</h3>
+        <p data-i18n="kon.partner.body" style="margin-top:8px">Hochschulen, Studentenvertretungen und Reiseveranstalter: Senden Sie uns Ihre Gruppengröße und Wünsche – wir erstellen ein maßgeschneidertes Angebot.</p>
+        <a href="#bewerbung" class="btn" style="margin-top:14px" data-i18n="kon.partner.cta">Kooperation anfragen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="col" style="max-width:280px">
+        <div class="brand" style="color:#fff;margin-bottom:10px"><span class="dot">e3</span><span>e3trip</span></div>
+        <p style="font-size:13.5px;color:#aeb6c8" data-i18n="footer.about">Sommercamp China für Studierende aus Deutschland – Sprache, Kultur und Wirtschaft in einem Programm.</p>
+      </div>
+      <div class="col"><h4 data-i18n="footer.nav">Navigation</h4>
+        <a href="#programm" data-i18n="nav.programm">Programm</a>
+        <a href="#kurse" data-i18n="nav.kurse">Kurse</a>
+        <a href="#staedte" data-i18n="nav.staedte">Städte</a>
+        <a href="#visum" data-i18n="nav.visum">Visum & Reise</a>
+        <a href="#kosten" data-i18n="nav.kosten">Kosten</a>
+      </div>
+      <div class="col"><h4 data-i18n="footer.legal">Rechtliches</h4>
+        <a href="#privacy" onclick="scrollToId('privacy')" data-i18n="footer.privacy">Datenschutz (DSGVO)</a>
+        <a href="#privacy" onclick="scrollToId('privacy')" data-i18n="footer.imprint">Impressum</a>
+        <a href="#" onclick="openCookie()" data-i18n="footer.cookie">Cookie-Einstellungen</a>
+      </div>
+      <div class="col"><h4 data-i18n="footer.eco">Ökosystem</h4>
+        <a href="#" data-i18n="footer.eco1">Für Hochschulen</a>
+        <a href="#" data-i18n="footer.eco2">Gastfamilien</a>
+        <a href="#" data-i18n="footer.eco3">Unternehmen</a>
+      </div>
+    </div>
+    <div id="privacy">
+      <h3 data-i18n="pri.title">Datenschutzerklärung (Auszug)</h3>
+      <p data-i18n="pri.p1">Wir verarbeiten Ihre Daten ausschließlich zur Bearbeitung Ihrer Programmanfrage, auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).</p>
+      <p data-i18n="pri.p2">Ihre Daten werden nicht an Dritte verkauft. Sie haben jederzeit das Recht auf Auskunft, Berichtigung und Löschung (Art. 15–17 DSGVO).</p>
+      <p data-i18n="pri.p3">Verantwortlich: e3trip, Shanghai, China. Kontakt: info@e3trip.com. (Vollständige Fassung folgt mit dem Relaunch.)</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 e3trip · <span data-i18n="footer.rights">Alle Rechte vorbehalten</span></span>
+      <span data-i18n="footer.made">Konzipiert für den deutschen Markt · DSGVO-konform</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- i18n static strings ---------- */
+const I18N = {
+  de:{
+    "meta.title":"Sommercamp China für Studierende aus Deutschland | e3trip",
+    "meta.desc":"Kurzzeitprogramm für deutsche Studierende in China: Universitätbesuch, Kulturtraining, Sprachkurse und volle Visumssunterstützung – DSGVO-konform.",
+    "brand.tag":"Sommercamp China",
+    "nav.programm":"Programm","nav.kurse":"Kurse","nav.staedte":"Städte","nav.kultur":"Kultur","nav.visum":"Visum & Reise","nav.kosten":"Kosten","nav.galerie":"Galerie","nav.bewerbung":"Bewerbung","nav.faq":"FAQ","nav.kontakt":"Kontakt",
+    "cookie.text":"Wir verwenden Cookies, um Ihnen das beste Erlebnis zu bieten. Details in unserer Datenschutzerklärung.",
+    "cookie.accept":"Akzeptieren","cookie.reject":"Ablehnen","cookie.settings":"Einstellungen",
+    "hero.badge":"Sommercamp China 2026",
+    "hero.title":"Sommercamp China für Studierende aus Deutschland",
+    "hero.subtitle":"Erlebe Sprache, Kultur und Wirtschaft hautnah: Universitätbesuch, Kulturtraining und volle Visumssunterstützung – in einem unvergesslichen Kurzzeitprogramm.",
+    "hero.cta1":"Platz reservieren","hero.cta2":"Programm ansehen",
+    "hero.s1":"Reiseziele in China","hero.s2":"Programmvarianten","hero.s3":"Visumssupport inkl.","hero.s4":"konform für EU",
+    "why.eyebrow":"Warum e3trip","why.title":"Ein Programm, das über Tourismus hinausgeht",
+    "why.lead":"Wir verbinden akademische Tiefe, echtes Kulturerlebnis und deutsche Sorgfalt – damit Ihr Aufenthalt in China sicher, transparent und wirklich bereichernd ist.",
+    "prog.eyebrow":"Programmvarianten","prog.title":"Wähle die passende Erfahrung","prog.lead":"Von 10 Tagen bis 8 Wochen – jedes Programm kombiniert Sprache, Kultur und akademische Kontakte.",
+    "kur.eyebrow":"Kurssystem","kur.title":"Sechs Modularten – flexibel kombinierbar","kur.lead":"Alle Kurse sind für Studierende konzipiert und lassen sich zu einem individuellen Stundenplan zusammenstellen.",
+    "cit.eyebrow":"Reiseziele","cit.title":"Sechs Städte, sechs Facetten Chinas","cit.lead":"Von der tausendjährigen Hauptstadt bis zum Innovationshub – erlebe das echte China.",
+    "cul.eyebrow":"Kulturerbe","cul.title":"Traditionelle chinesische Kultur erleben","cul.lead":"Ausgewählte Highlights, die wir in unsere Programme integrieren – hautnah und unter Anleitung.",
+    "vis.eyebrow":"Kernthema für deutsche Studierende","vis.title":"Visum & Reise – wir kümmern uns","vis.lead":"Das Wichtigste zuerst: Wir begleiten Sie beim X2-Studienvisum Schritt für Schritt, in Deutsch und Englisch.",
+    "vis.note":"Unser Team unterstützt Sie in Deutsch und Englisch während des gesamten Prozesses – von der Anmeldung bis zur Ankunft in China.",
+    "kos.eyebrow":"Transparente Preise","kos.title":"Kosten & Leistungen","kos.lead":"Klare Pauschalen – angepasst an die Programmdauer. Keine versteckten Gebühren.",
+    "gal.eyebrow":"Eindrücke","gal.title":"Galerie & Stimmen","gal.lead":"Impressionen vergangener Gruppen. Neue Fotos & Videos folgen im September – gesammelt nach Semesterbeginn.",
+    "gal.testi":"Echte Stimmen ehemaliger Teilnehmender folgen – wir sammeln aktuell Bilder und Berichte der letzten Gruppen.",
+    "bew.eyebrow":"Nächster Schritt","bew.title":"Jetzt informieren","bew.lead":"Hinterlassen Sie Ihre Daten – wir melden uns mit einem individuellen Programmvorschlag. Die Anfrage ist unverbindlich und kostenlos.",
+    "bew.f.name":"Name","bew.f.email":"E-Mail","bew.f.uni":"Universität","bew.f.major":"Fachrichtung","bew.f.program":"Wunschprogramm","bew.f.msg":"Nachricht (optional)","bew.f.consent":"Ich willige ein, dass meine Daten zur Bearbeitung meiner Anfrage gespeichert werden (DSGVO).","bew.f.submit":"Anfrage senden","bew.ok":"Vielen Dank! Wir melden uns in Kürze bei Ihnen.",
+    "opt.university":"Universitätsprogramm (2–4 Wo.)","opt.silkroad":"Seidenstraßen-Expedition (10 Tage)","opt.internship":"Unternehmenspraktikum (4–8 Wo.)","opt.summer":"Sommercamp Orient (4 Wo.)",
+    "faq.eyebrow":"Hilfe","faq.title":"Häufige Fragen",
+    "kon.eyebrow":"Kontakt & Kooperation","kon.title":"Sprechen wir über Ihre Gruppe","kon.lead":"Für Studierende, International Offices, Hochschulgruppen und Reiseveranstalter – wir freuen uns auf Ihre Nachricht.",
+    "kon.email":"Allgemeine Anfragen & Bewerbung","kon.wechat":"WeChat (schnelle Rückmeldung)","kon.addr.b":"Shanghai, China","kon.addr.s":"Büro für internationale Programme",
+    "kon.partner.title":"Partner werden","kon.partner.body":"Hochschulen, Studentenvertretungen und Reiseveranstalter: Senden Sie uns Ihre Gruppengröße und Wünsche – wir erstellen ein maßgeschneidertes Angebot.","kon.partner.cta":"Kooperation anfragen",
+    "footer.about":"Sommercamp China für Studierende aus Deutschland – Sprache, Kultur und Wirtschaft in einem Programm.",
+    "footer.nav":"Navigation","footer.legal":"Rechtliches","footer.privacy":"Datenschutz (DSGVO)","footer.imprint":"Impressum","footer.cookie":"Cookie-Einstellungen",
+    "footer.eco":"Ökosystem","footer.eco1":"Für Hochschulen","footer.eco2":"Gastfamilien","footer.eco3":"Unternehmen",
+    "footer.rights":"Alle Rechte vorbehalten","footer.made":"Konzipiert für den deutschen Markt · DSGVO-konform",
+    "pri.title":"Datenschutzerklärung (Auszug)",
+    "pri.p1":"Wir verarbeiten Ihre Daten ausschließlich zur Bearbeitung Ihrer Programmanfrage, auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
+    "pri.p2":"Ihre Daten werden nicht an Dritte verkauft. Sie haben jederzeit das Recht auf Auskunft, Berichtigung und Löschung (Art. 15–17 DSGVO).",
+    "pri.p3":"Verantwortlich: e3trip, Shanghai, China. Kontakt: info@e3trip.com. (Vollständige Fassung folgt mit dem Relaunch.)"
+  },
+  en:{
+    "meta.title":"China Summer Camp for Students from Germany | e3trip",
+    "meta.desc":"Short-term program for German students in China: university visits, cultural training, language courses and full visa support – GDPR compliant.",
+    "brand.tag":"China Summer Camp",
+    "nav.programm":"Program","nav.kurse":"Courses","nav.staedte":"Cities","nav.kultur":"Culture","nav.visum":"Visa & Travel","nav.kosten":"Costs","nav.galerie":"Gallery","nav.bewerbung":"Apply","nav.faq":"FAQ","nav.kontakt":"Contact",
+    "cookie.text":"We use cookies to give you the best experience. Details in our privacy policy.",
+    "cookie.accept":"Accept","cookie.reject":"Reject","cookie.settings":"Settings",
+    "hero.badge":"China Summer Camp 2026",
+    "hero.title":"China Summer Camp for Students from Germany",
+    "hero.subtitle":"Experience language, culture and business first-hand: university visits, cultural training and full visa support – in an unforgettable short-term program.",
+    "hero.cta1":"Reserve a spot","hero.cta2":"View program",
+    "hero.s1":"Destinations in China","hero.s2":"Program options","hero.s3":"Visa support incl.","hero.s4":"compliant for EU",
+    "why.eyebrow":"Why e3trip","why.title":"A program that goes beyond tourism",
+    "why.lead":"We combine academic depth, authentic cultural experience and German thoroughness – so your stay in China is safe, transparent and truly enriching.",
+    "prog.eyebrow":"Program options","prog.title":"Choose the right experience","prog.lead":"From 10 days to 8 weeks – every program blends language, culture and academic connections.",
+    "kur.eyebrow":"Course system","kur.title":"Six module types – flexibly combined","kur.lead":"All courses are designed for students and can be combined into an individual schedule.",
+    "cit.eyebrow":"Destinations","cit.title":"Six cities, six facets of China","cit.lead":"From the thousand-year-old capital to the innovation hub – experience the real China.",
+    "cul.eyebrow":"Cultural heritage","cul.title":"Experience traditional Chinese culture","cul.lead":"Selected highlights we integrate into our programs – hands-on and guided.",
+    "vis.eyebrow":"Key topic for German students","vis.title":"Visa & Travel – we take care of it","vis.lead":"Most important first: we guide you through the X2 student visa step by step, in German and English.",
+    "vis.note":"Our team supports you in German and English throughout the whole process – from registration to arrival in China.",
+    "kos.eyebrow":"Transparent pricing","kos.title":"Costs & services","kos.lead":"Clear package prices – adapted to program duration. No hidden fees.",
+    "gal.eyebrow":"Impressions","gal.title":"Gallery & voices","gal.lead":"Impressions from past groups. New photos & videos follow in September – collected after semester start.",
+    "gal.testi":"Real voices from former participants follow – we are currently gathering photos and reports from recent groups.",
+    "bew.eyebrow":"Next step","bew.title":"Get in touch","bew.lead":"Leave your details – we will come back with an individual program proposal. The inquiry is non-binding and free.",
+    "bew.f.name":"Name","bew.f.email":"Email","bew.f.uni":"University","bew.f.major":"Field of study","bew.f.program":"Preferred program","bew.f.msg":"Message (optional)","bew.f.consent":"I consent to my data being stored to process my inquiry (GDPR).","bew.f.submit":"Send inquiry","bew.ok":"Thank you! We will contact you shortly.",
+    "opt.university":"University Program (2–4 wks)","opt.silkroad":"Silk Road Expedition (10 days)","opt.internship":"Corporate Internship (4–8 wks)","opt.summer":"Orient Summer Camp (4 wks)",
+    "faq.eyebrow":"Help","faq.title":"Frequently asked questions",
+    "kon.eyebrow":"Contact & cooperation","kon.title":"Let's talk about your group","kon.lead":"For students, international offices, university groups and tour operators – we look forward to hearing from you.",
+    "kon.email":"General inquiries & application","kon.wechat":"WeChat (fast response)","kon.addr.b":"Shanghai, China","kon.addr.s":"Office for international programs",
+    "kon.partner.title":"Become a partner","kon.partner.body":"Universities, student associations and tour operators: send us your group size and wishes – we will create a tailor-made offer.","kon.partner.cta":"Request cooperation",
+    "footer.about":"China Summer Camp for students from Germany – language, culture and business in one program.",
+    "footer.nav":"Navigation","footer.legal":"Legal","footer.privacy":"Privacy (GDPR)","footer.imprint":"Imprint","footer.cookie":"Cookie settings",
+    "footer.eco":"Ecosystem","footer.eco1":"For universities","footer.eco2":"Host families","footer.eco3":"Companies",
+    "footer.rights":"All rights reserved","footer.made":"Designed for the German market · GDPR compliant",
+    "pri.title":"Privacy Policy (excerpt)",
+    "pri.p1":"We process your data exclusively to handle your program inquiry, based on your consent (Art. 6(1)(a) GDPR).",
+    "pri.p2":"Your data is not sold to third parties. You have the right to access, rectify and erase your data at any time (Art. 15–17 GDPR).",
+    "pri.p3":"Controller: e3trip, Shanghai, China. Contact: info@e3trip.com. (Full version follows with the relaunch.)"
+  }
+};
+
+/* ---------- data (bilingual) ---------- */
+const DATA = {
+  why:[
+    {ic:"🏛",de:{t:"Top-Universitäten",d:"Besuchen Sie führende chinesische Hochschulen und knüpfen Sie akademische Kontakte."},en:{t:"Top universities",d:"Visit leading Chinese universities and build academic connections."}},
+    {ic:"🎨",de:{t:"Kultur im Kern",d:"Calligraphie, Taiji, Teezeremonie – echtes China abseits der Touristenpfade."},en:{t:"Culture at the core",d:"Calligraphy, Taiji, tea ceremony – real China off the tourist trails."}},
+    {ic:"💶",de:{t:"Transparente Kosten",d:"Klare Pauschalpreise, keine versteckten Gebühren. Ideal für Studierende."},en:{t:"Transparent costs",d:"Clear package prices, no hidden fees. Ideal for students."}},
+    {ic:"🔒",de:{t:"DSGVO-konform",d:"Voller Datenschutz nach EU-Standard. Sicher für deutsche Teilnehmende."},en:{t:"GDPR compliant",d:"Full data protection to EU standard. Safe for German participants."}}
+  ],
+  prog:[
+    {cat:"Credit-Sharing",dur:"2–4 Wochen",img:"assets/img/campus.jpg",de:{t:"Universitätsprogramm",d:"Besuchen Sie Elite-Universitäten, besuchen Sie Kurse und sammeln Sie Credits."},en:{t:"University Program",d:"Visit elite universities, attend courses and collect credits."}},
+    {cat:"Studienreise",dur:"10 Tage",img:"assets/img/culture-silkroad.jpg",de:{t:"Seidenstraßen-Expedition",d:"Folgen Sie der antiken Handelsroute durch Chinas Geschichte."},en:{t:"Silk Road Expedition",d:"Follow the ancient trade route through China's history."}},
+    {cat:"Praxis",dur:"4–8 Wochen",img:"assets/img/business.jpg",de:{t:"Unternehmenspraktikum",d:"Sammeln Sie Berufserfahrung in chinesischen Unternehmen."},en:{t:"Corporate Internship",d:"Gain work experience in Chinese companies."}},
+    {cat:"Kurzzeit",dur:"4 Wochen",img:"assets/img/about-students.jpg",de:{t:"Sommercamp Orient",d:"Sprach- und Kulturtraining für einen starken Start."},en:{t:"Orient Summer Camp",d:"Language and cultural training for a strong start."}}
+  ],
+  kur:[
+    {ic:"📚",de:{t:"Fachkurse",d:"Wirtschaft, Recht, Technik – akademisch fundiert."},en:{t:"Academic courses",d:"Economics, law, technology – academically grounded."}},
+    {ic:"🗣",de:{t:"Sprachkurse",d:"Business-Chinesisch und Alltagskommunikation."},en:{t:"Language courses",d:"Business Chinese and everyday communication."}},
+    {ic:"🖌",de:{t:"Kulturkurse",d:"Calligraphie, Musik, traditionelle Kunst."},en:{t:"Culture courses",d:"Calligraphy, music, traditional arts."}},
+    {ic:"🛠",de:{t:"Praxiskurse",d:"Projekte und Unternehmenspraktika."},en:{t:"Practice courses",d:"Projects and corporate internships."}},
+    {ic:"🌿",de:{t:"Erlebniskurse",d:"Taiji, Kalligraphie, Kochkunst."},en:{t:"Experience courses",d:"Taiji, calligraphy, culinary arts."}},
+    {ic:"🚌",de:{t:"Exkursionen",d:"Besuche von Unternehmen und Institutionen."},en:{t:"Excursions",d:"Visits to companies and institutions."}}
+  ],
+  cit:[
+    {slug:"beijing",img:"assets/img/city-beijing.jpg",de:{n:"Peking",en:"Beijing",d:"Die tausendjährige Hauptstadt – Politik, Kultur und Geschichte."},en:{n:"Beijing",d:"The thousand-year capital – politics, culture and history."}},
+    {slug:"shanghai",img:"assets/img/city-shanghai.jpg",de:{n:"Shanghai",en:"Shanghai",d:"Globales Finanzzentrum mit pulsierender Moderne."},en:{n:"Shanghai",d:"Global financial center with vibrant modernity."}},
+    {slug:"chengdu",img:"assets/img/city-chengdu.jpg",de:{n:"Chengdu",en:"Chengdu",d:"Pandas, Teehäuser und entspanntes Lebensgefühl."},en:{n:"Chengdu",d:"Pandas, teahouses and a relaxed way of life."}},
+    {slug:"xian",img:"assets/img/city-xian.jpg",de:{n:"Xi'an",en:"Xian",d:"Antike Hauptstadt der Terrakotta-Armee."},en:{n:"Xian",d:"Ancient capital of the Terracotta Army."}},
+    {slug:"hangzhou",img:"assets/img/city-hangzhou.jpg",de:{n:"Hangzhou",en:"Hangzhou",d:"Westsee und klassische Gartenkunst."},en:{n:"Hangzhou",d:"West Lake and classical garden art."}},
+    {slug:"hefei",img:"assets/img/city-hefei.jpg",de:{n:"Hefei",en:"Hefei",d:"Innovationshub für Wissenschaft und Technik."},en:{n:"Hefei",d:"Innovation hub for science and technology."}}
+  ],
+  cul:[
+    {img:"assets/img/culture-calligraphy.jpg",de:{t:"Calligraphie",d:"Die Kunst des Pinsels – Konzentration und Schönheit."},en:{t:"Calligraphy",d:"The art of the brush – focus and beauty."}},
+    {img:"assets/img/culture-taiji.jpg",de:{t:"Taiji",d:"Sanfte Bewegung für Körper und Geist."},en:{t:"Taiji",d:"Gentle movement for body and mind."}},
+    {img:"assets/img/culture-silkroad.jpg",de:{t:"Seidenstraße",d:"Geschichte und Handel zwischen Ost und West."},en:{t:"Silk Road",d:"History and trade between East and West."}},
+    {img:"assets/img/course-language.jpg",de:{t:"Sprache",d:"Chinesisch lernen mit Muttersprachlern."},en:{t:"Language",d:"Learn Chinese with native speakers."}}
+  ],
+  vis:[
+    {de:{t:"Anmeldung",d:"Sie senden uns Ihre Daten – wir prüfen die Voraussetzungen."},en:{t:"Registration",d:"You send us your details – we check the requirements."}},
+    {de:{t:"Einladung",d:"Wir stellen das offizielle Aufnahmeschreiben (JW202) aus."},en:{t:"Invitation",d:"We issue the official admission letter (JW202)."}},
+    {de:{t:"Antrag",d:"Sie beantragen das X2-Visum bei der chinesischen Vertretung."},en:{t:"Application",d:"You apply for the X2 visa at the Chinese mission."}},
+    {de:{t:"Reise",d:"Flughafentransfer und Betreuung vor Ort inklusive."},en:{t:"Travel",d:"Airport transfer and on-site support included."}}
+  ],
+  kos:[
+    {tier:"Basis",dur:"10 Tage",amt:"ab 1.290 €",inc:["Unterkunft","Kulturkurse","Stadtrundgänge"],note:{de:"Ideal für einen ersten Eindruck.",en:"Ideal for a first impression."}},
+    {tier:"Standard",dur:"4 Wochen",amt:"ab 3.490 €",inc:["Sprachkurs","Uni-Besuch","Visumssupport"],note:{de:"Unser meistgewähltes Paket.",en:"Our most chosen package."},feature:true},
+    {tier:"Premium",dur:"8 Wochen",amt:"ab 5.990 €",inc:["Praktikum","1:1 Mentoring","Flughafentransfer"],note:{de:"Maximale Tiefe & Betreuung.",en:"Maximum depth & support."}}
+  ],
+  gal:["assets/img/gallery-group.jpg","assets/img/city-beijing.jpg","assets/img/culture-taiji.jpg","assets/img/campus.jpg","assets/img/city-shanghai.jpg","assets/img/course-language.jpg","assets/img/city-xian.jpg","assets/img/about-students.jpg"],
+  faq:[
+    {de:{q:"Brauche ich Vorkenntnisse in Chinesisch?",a:"Nein. Unsere Kurse sind für Anfänger geeignet; viele Betreuer sprechen Englisch."},en:{q:"Do I need prior Chinese knowledge?",a:"No. Our courses suit beginners; many supervisors speak English."}},
+    {de:{q:"Wie sicher ist China für ausländische Studierende?",a:"Sehr sicher. Wir bieten 24/7-Betreuung und Notfallkontakte."},en:{q:"How safe is China for foreign students?",a:"Very safe. We offer 24/7 support and emergency contacts."}},
+    {de:{q:"Kann ich Credits anrechnen lassen?",a:"Ja, im Universitätsprogramm – abhängig von Ihrer Heimathochschule."},en:{q:"Can I get credits recognized?",a:"Yes, in the University Program – depending on your home university."}},
+    {de:{q:"Wann ist die nächste Gruppe?",a:"Programme starten im März, Juli und September. Frühbuchung empfohlen."},en:{q:"When is the next group?",a:"Programs start in March, July and September. Early booking recommended."}},
+    {de:{q:"Ist die Anmeldung verpflichtend?",a:"Nein, die Erstanfrage ist unverbindlich und kostenlos."},en:{q:"Is registration binding?",a:"No, the initial inquiry is non-binding and free."}}
+  ]
+};
+
+/* ---------- render ---------- */
+let LANG = localStorage.getItem('e3lang') || 'de';
+
+function t(){ return I18N[LANG]; }
+function tx(o){ return o[LANG]; }
+
+function applyStatic(){
+  const T = t();
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(T[k]!==undefined) el.textContent = T[k];
+  });
+  document.querySelectorAll('[data-i18n-attr]').forEach(el=>{
+    const [attr,k] = el.getAttribute('data-i18n-attr').split(':');
+    if(T[k]!==undefined) el.setAttribute(attr, T[k]);
+  });
+  document.getElementById('de').classList.toggle('active', LANG==='de');
+  document.getElementById('en').classList.toggle('active', LANG==='en');
+  document.title = T['meta.title'];
+}
+
+function render(){
+  const T = t();
+  // why
+  document.getElementById('whyGrid').innerHTML = DATA.why.map(w=>`
+    <div class="card"><div class="ic">${w.ic}</div><h3>${tx(w).t}</h3><p>${tx(w).d}</p></div>`).join('');
+  // program
+  document.getElementById('progGrid').innerHTML = DATA.prog.map(p=>`
+    <div class="card" style="display:flex;gap:18px;align-items:center">
+      <img src="${p.img}" alt="" style="width:120px;height:120px;object-fit:cover;border-radius:12px;flex:none">
+      <div><span class="tag">${p.cat} · ${p.dur}</span><h3>${tx(p).t}</h3><p>${tx(p).d}</p></div>
+    </div>`).join('');
+  // courses
+  document.getElementById('kurGrid').innerHTML = DATA.kur.map(c=>`
+    <div class="card"><div class="ic">${c.ic}</div><h3>${tx(c).t}</h3><p>${tx(c).d}</p></div>`).join('');
+  // cities
+  document.getElementById('citGrid').innerHTML = DATA.cit.map(c=>`
+    <div class="city"><img src="${c.img}" alt="${tx(c).n}">
+      <div class="body"><h3>${tx(c).n}</h3><div class="en">${tx(c).en}</div><p>${tx(c).d}</p></div>
+    </div>`).join('');
+  // culture
+  document.getElementById('culGrid').innerHTML = DATA.cul.map(c=>`
+    <div class="card"><img src="${c.img}" alt="${tx(c).t}"><div class="body"><h3>${tx(c).t}</h3><p>${tx(c).d}</p></div></div>`).join('');
+  // visa
+  document.getElementById('visGrid').innerHTML = DATA.vis.map((v,i)=>`
+    <div class="step"><div class="num">${i+1}</div><h3>${tx(v).t}</h3><p>${tx(v).d}</p></div>`).join('');
+  // pricing
+  document.getElementById('kosGrid').innerHTML = DATA.kos.map(p=>`
+    <div class="price ${p.feature?'feature':''}">
+      <div class="tier">${p.tier}</div><div class="dur">${p.dur}</div>
+      <div class="amt">${p.amt}</div>
+      <ul>${p.inc.map(i=>`<li>${i}</li>`).join('')}</ul>
+      <div class="note">${tx(p.note)}</div>
+    </div>`).join('');
+  // gallery
+  document.getElementById('galGrid').innerHTML = DATA.gal.map(src=>`<img src="${src}" alt="Impression" loading="lazy">`).join('');
+  // faq
+  document.getElementById('faqList').innerHTML = DATA.faq.map((f,i)=>`
+    <div class="faq-item" id="faq${i}">
+      <button class="faq-q" onclick="document.getElementById('faq${i}').classList.toggle('open')">
+        ${tx(f).q}<span class="plus">+</span></button>
+      <div class="faq-a"><p style="padding-top:4px">${tx(f).a}</p></div>
+    </div>`).join('');
+}
+
+function setLang(l){
+  LANG = l;
+  localStorage.setItem('e3lang', l);
+  applyStatic();
+  render();
+}
+
+/* ---------- cookie ---------- */
+function cookieChoice(c){
+  localStorage.setItem('e3cookie', c);
+  document.getElementById('cookie').classList.remove('show');
+}
+function openCookie(){
+  document.getElementById('cookie').classList.add('show');
+}
+if(!localStorage.getItem('e3cookie')){
+  setTimeout(()=>document.getElementById('cookie').classList.add('show'), 800);
+}
+
+/* ---------- form ---------- */
+// When served by server.js this resolves to /api/apply.
+// For a different deployment, change this to your endpoint, e.g.
+//   const API_ENDPOINT = 'https://your-host.com/api/apply';
+const API_ENDPOINT = '/api/apply';
+
+function submitForm(e){
+  e.preventDefault();
+  const f = e.target;
+  const el = (n) => f.elements[n];
+  if(!el('dsgvo').checked){ alert(LANG==='de'?'Bitte stimmen Sie der Datenverarbeitung zu.':'Please consent to data processing.'); return false; }
+  const btn = f.querySelector('button[type=submit]');
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = (LANG==='de' ? 'Wird gesendet…' : 'Sending…');
+
+  const payload = {
+    lang: LANG,
+    name: el('name').value.trim(),
+    email: el('email').value.trim(),
+    uni: el('uni').value.trim(),
+    major: el('major').value.trim(),
+    program: el('program').value,
+    msg: el('msg').value.trim(),
+    consent: true
+  };
+
+  fetch(API_ENDPOINT, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  })
+  .then(r => { if(!r.ok) throw new Error('status '+r.status); return r.json(); })
+  .then(d => {
+    if(!d.ok) throw new Error('rejected');
+    f.style.display='none';
+    document.getElementById('formOk').style.display='block';
+  })
+  .catch(err => {
+    console.error('submit failed:', err);
+    // fallback: never lose the lead — open a prefilled email
+    const subject = encodeURIComponent((LANG==='de'?'Programmanfrage':'Program enquiry')+': '+payload.name);
+    const body = encodeURIComponent(
+      'Name: '+payload.name+'\nE-Mail: '+payload.email+'\nUni: '+payload.uni+
+      '\nFach: '+payload.major+'\nProgramm: '+payload.program+'\nNachricht: '+payload.msg
+    );
+    window.location.href = 'mailto:apply@e3trip.com?subject='+subject+'&body='+body;
+    alert(LANG==='de'
+      ? 'Übermittlung fehlgeschlagen – wir haben stattdessen ein E-Mail für Sie vorbereitet. Bitte senden Sie es ab.'
+      : 'Submission failed – we opened a prefilled email for you. Please send it.');
+    btn.disabled = false;
+    btn.textContent = original;
+  });
+  return false;
+}
+
+function scrollToId(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+
+/* init */
+applyStatic();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# never commit secrets or collected lead data
+.env
+.env.*
+node_modules/
+submissions/
+server.log
+
+# keep: index.html, server.js, package.json, render.yaml, assets/, _preview/
